@@ -1,4 +1,4 @@
-package com.cloudwithvarjosh.usermanagement.user;
+package com.cloudwithtiti.usermanagement.user;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

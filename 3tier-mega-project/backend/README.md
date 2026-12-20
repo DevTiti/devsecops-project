@@ -1,6 +1,6 @@
 # User Management API
 
-Backend tier for the Cloud With VarJosh GitHub Actions Mega Project.
+Backend tier for the GitHub Actions Mega Project.
 
 - Spring Boot
 - Java 21

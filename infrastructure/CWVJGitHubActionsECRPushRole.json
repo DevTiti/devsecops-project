@@ -13,9 +13,9 @@
                 },
                 "StringLike": {
                     "token.actions.githubusercontent.com:sub": [
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/feature/*",
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/bugfix/*",
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/hotfix/*"
+                        "repo:CloudWithTiti@146525273/mega-project-demo@1471127869:ref:refs/heads/feature/*",
+                        "repo:CloudWithTiti@146525273/mega-project-demo@1471127869:ref:refs/heads/bugfix/*",
+                        "repo:CloudWithTiti@146525273/mega-project-demo@1471127869:ref:refs/heads/hotfix/*"
                     ]
                 }
             }
