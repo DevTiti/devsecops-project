@@ -1,4 +1,5 @@
 secrets/
+secrets
 *.tfstate
 *.tfstate.*
 crash.log
@@ -12,3 +13,29 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+# ==========================================
+# Spring Boot / Java / Maven / Gradle
+# ==========================================
+target/
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Java compiled files & logs
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local Spring overrides & secrets
+application-local.yml
+application-local.yaml
+application-local.properties
+.env
+.env.*
+!.env.example
