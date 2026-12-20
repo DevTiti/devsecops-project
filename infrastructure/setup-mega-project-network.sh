@@ -11,7 +11,7 @@ set -e
 # Requirements: AWS CLI configured for the correct account, with permissions to manage VPC subnets and route tables.
 
 # AWS region used by this project.
-REGION="ap-south-1"
+REGION="eu-central-1"
 
 # Cluster name from metadata.name in eks-config.yaml.
 CLUSTER_NAME="cwvj-mega-demo-eks"

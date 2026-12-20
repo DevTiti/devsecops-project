@@ -7,8 +7,8 @@ on:
       - 'bugfix/**'
       - 'hotfix/**'
     paths:
-      - 'cwvj-3tier-mega-project/frontend/**'
-      - 'cwvj-3tier-mega-project/backend/**'
+      - '3tier-mega-project/frontend/**'
+      - '3tier-mega-project/backend/**'
       - '.github/workflows/**'
       - 'kubernetes/**'
 
@@ -42,7 +42,7 @@ jobs:
 
       defaults:
         run:
-          working-directory: cwvj-3tier-mega-project/backend
+          working-directory: 3tier-mega-project/backend
 
       steps:
         - name: Checkout source code
@@ -54,7 +54,7 @@ jobs:
             distribution: temurin
             java-version: '21'
             cache: maven
-            cache-dependency-path: cwvj-3tier-mega-project/backend/pom.xml
+            cache-dependency-path: 3tier-mega-project/backend/pom.xml
 
         - name: Verify Java version
           run: java --version
@@ -86,7 +86,7 @@ jobs:
           uses: actions/upload-artifact@v7
           with:
             name: backend-jar
-            path: cwvj-3tier-mega-project/backend/target/user-management-api.jar
+            path: 3tier-mega-project/backend/target/user-management-api.jar
             if-no-files-found: error
 
   backend-image-build-scan-job:
@@ -107,11 +107,11 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: backend-jar
-          path: cwvj-3tier-mega-project/backend
+          path: 3tier-mega-project/backend
 
       # Verify that the downloaded JAR is available.
       - name: Verify backend JAR
-        working-directory: cwvj-3tier-mega-project/backend
+        working-directory: 3tier-mega-project/backend
         run: ls -lh user-management-api.jar
 
       # Set up Java to run the Maven Help Plugin.
@@ -124,7 +124,7 @@ jobs:
       # Read the application version from pom.xml.
       - name: Read application version
         id: app-version
-        working-directory: cwvj-3tier-mega-project/backend
+        working-directory: 3tier-mega-project/backend
         run: |
           VERSION=$(mvn --batch-mode help:evaluate \
             -Dexpression=project.version \
@@ -147,8 +147,8 @@ jobs:
       - name: Build backend container image
         uses: docker/build-push-action@v7
         with:
-          context: cwvj-3tier-mega-project/backend
-          file: cwvj-3tier-mega-project/backend/Dockerfile
+          context: 3tier-mega-project/backend
+          file: 3tier-mega-project/backend/Dockerfile
           tags: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
           load: true
 
@@ -253,7 +253,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: cwvj-3tier-mega-project/frontend
+        working-directory: 3tier-mega-project/frontend
 
     steps:
       - name: Checkout source code
@@ -264,7 +264,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: cwvj-3tier-mega-project/frontend/package-lock.json
+          cache-dependency-path: 3tier-mega-project/frontend/package-lock.json
 
       - name: Verify Node.js and npm versions
         run: |
@@ -295,7 +295,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
         with:
-          projectBaseDir: cwvj-3tier-mega-project/frontend
+          projectBaseDir: 3tier-mega-project/frontend
           args: >
             -Dsonar.projectKey=cwvj-mega-frontend
             -Dsonar.sources=src
@@ -309,7 +309,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
-          path: cwvj-3tier-mega-project/frontend/dist
+          path: 3tier-mega-project/frontend/dist
           if-no-files-found: error
 
   frontend-image-build-scan-job:
@@ -330,17 +330,17 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: frontend-dist
-          path: cwvj-3tier-mega-project/frontend/dist
+          path: 3tier-mega-project/frontend/dist
 
       # Verify that the frontend build artifact is available.
       - name: Verify frontend build
-        working-directory: cwvj-3tier-mega-project/frontend
+        working-directory: 3tier-mega-project/frontend
         run: ls -lah dist
 
       # Read the application version from package.json.
       - name: Read application version
         id: app-version
-        working-directory: cwvj-3tier-mega-project/frontend
+        working-directory: 3tier-mega-project/frontend
         run: |
           VERSION=$(node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -358,8 +358,8 @@ jobs:
       - name: Build frontend container image
         uses: docker/build-push-action@v7
         with:
-          context: cwvj-3tier-mega-project/frontend
-          file: cwvj-3tier-mega-project/frontend/Dockerfile
+          context: 3tier-mega-project/frontend
+          file: 3tier-mega-project/frontend/Dockerfile
           tags: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
           load: true
 
