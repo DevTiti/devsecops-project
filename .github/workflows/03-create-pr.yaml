@@ -1,4 +1,4 @@
-name: CWVJ PR | Create Pull Request (Reusable)
+name: Create Pull Request (Reusable)
 
 on:
   workflow_call:

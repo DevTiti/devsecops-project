@@ -1,9 +1,9 @@
-name: CWVJ Deploy | DEV
+name: Deploy | DEV
 
 on:
   workflow_run:
     workflows:
-      - "CWVJ CI | Build, Scan and Publish"
+      - "Build, Scan and Publish"
     types:
       - completed
     branches:
@@ -12,7 +12,7 @@ on:
       - "hotfix/**"
 
 concurrency:
-  group: cwvj-deploy-dev
+  group: deploy-dev
   cancel-in-progress: false
 
 jobs:
@@ -50,13 +50,13 @@ jobs:
           SHORT_SHA="${CI_SHA::7}"
 
           BACKEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-backend \
+            --repository-name mega-backend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
 
           FRONTEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-frontend \
+            --repository-name mega-frontend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
@@ -67,9 +67,9 @@ jobs:
             exit 1
           fi
 
-          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
 
-          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 
       - name: Configure kubectl
         run: |
@@ -93,15 +93,15 @@ jobs:
 
       - name: Wait for deployments
         run: |
-          kubectl rollout status deployment/cwvj-backend -n dev --timeout=5m
-          kubectl rollout status deployment/cwvj-frontend -n dev --timeout=5m
+          kubectl rollout status deployment/backend -n dev --timeout=5m
+          kubectl rollout status deployment/frontend -n dev --timeout=5m
 
       - name: Show deployed resources
         run: kubectl get deployments,pods,services -n dev -o wide
 
       - name: Smoke test DEV frontend
         run: |
-          kubectl port-forward -n dev service/cwvj-frontend 18080:80 &
+          kubectl port-forward -n dev service/frontend 18080:80 &
           PORT_FORWARD_PID=$!
           trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT
 

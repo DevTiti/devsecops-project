@@ -14,7 +14,7 @@ set -e
 REGION="eu-central-1"
 
 # Cluster name from metadata.name in eks-config.yaml.
-CLUSTER_NAME="cwvj-mega-demo-eks"
+CLUSTER_NAME="mega-demo-eks"
 
 # Find the VPC created by eksctl for this cluster.
 VPC_ID=$(aws ec2 describe-vpcs \
@@ -35,23 +35,23 @@ echo "EKS cluster: $CLUSTER_NAME"
 echo "VPC ID: $VPC_ID"
 echo "Public route table ID: $PUBLIC_ROUTE_TABLE_ID"
 
-# Create the first public DevOps subnet in AZ ap-south-1a.
+# Create the first public DevOps subnet in AZ eu-central-1a.
 DEVOPS_PUBLIC_SUBNET_A_ID=$(aws ec2 create-subnet \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.0/27 \
-  --availability-zone ap-south-1a \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-devops-public-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --availability-zone eu-central-1a \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=mega-demo-devops-public-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
-# Create the second public DevOps subnet in AZ ap-south-1b.
+# Create the second public DevOps subnet in AZ eu-central-1b.
 DEVOPS_PUBLIC_SUBNET_B_ID=$(aws ec2 create-subnet \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.32/27 \
-  --availability-zone ap-south-1b \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-devops-public-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --availability-zone eu-central-1b \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=mega-demo-devops-public-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -77,23 +77,23 @@ aws ec2 associate-route-table \
   --route-table-id "$PUBLIC_ROUTE_TABLE_ID" \
   --subnet-id "$DEVOPS_PUBLIC_SUBNET_B_ID"
 
-# Create the first private database subnet in AZ ap-south-1a.
+# Create the first private database subnet in AZ eu-central-1a.
 DB_PRIVATE_SUBNET_A_ID=$(aws ec2 create-subnet \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.64/27 \
-  --availability-zone ap-south-1a \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --availability-zone eu-central-1a \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=mega-demo-db-private-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
-# Create the second private database subnet in AZ ap-south-1b.
+# Create the second private database subnet in AZ eu-central-1b.
 DB_PRIVATE_SUBNET_B_ID=$(aws ec2 create-subnet \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.96/27 \
-  --availability-zone ap-south-1b \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --availability-zone eu-central-1b \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=mega-demo-db-private-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -101,7 +101,7 @@ DB_PRIVATE_SUBNET_B_ID=$(aws ec2 create-subnet \
 DB_PRIVATE_ROUTE_TABLE_ID=$(aws ec2 create-route-table \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
-  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-rt},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=mega-demo-db-private-rt},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'RouteTable.RouteTableId' \
   --output text)
 

@@ -2,12 +2,12 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
-  name: cwvj-mega-demo-eks
+  name: mega-demo-eks
   region: eu-central-1
   version: "1.36"
   tags:
     owner: cloudwithvarjosh
-    project: cwvj-mega-demo
+    project: mega-demo
     purpose: github-actions-mega-project
     managed-by: eksctl
 
@@ -19,7 +19,7 @@ iam:
   withOIDC: true
 
 managedNodeGroups:
-  - name: cwvj-mega-demo-ng
+  - name: mega-demo-ng
     instanceType: c7i-flex.large
     minSize: 0
     maxSize: 2
@@ -36,12 +36,12 @@ managedNodeGroups:
     # Add only workload-specific IAM permissions when required.
 
     labels:
-      project: cwvj-mega-demo
+      project: mega-demo
       workload: general
 
     tags:
       owner: petrit
-      project: cwvj-mega-demo
+      project: mega-demo
       purpose: github-actions-mega-project
       managed-by: eksctl
       node-type: public-worker

@@ -1,4 +1,4 @@
-# CWVJ User Management UI
+# User Management UI
 
 Frontend tier for the Cloud With VarJosh GitHub Actions Mega Project.
 

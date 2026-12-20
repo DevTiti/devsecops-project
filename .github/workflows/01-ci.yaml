@@ -1,4 +1,4 @@
-name: CWVJ CI | Build, Scan and Publish
+name: Build, Scan and Publish
 
 on:
   push:
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cwvj-ci-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -79,7 +79,7 @@ jobs:
             SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
           run: |
             mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-              -Dsonar.projectKey=cwvj-mega-backend \
+              -Dsonar.projectKey=mega-backend \
               -Dsonar.qualitygate.wait=true
 
         - name: Upload backend JAR
@@ -149,19 +149,19 @@ jobs:
         with:
           context: 3tier-mega-project/backend
           file: 3tier-mega-project/backend/Dockerfile
-          tags: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+          tags: mega-backend:${{ steps.image-tag.outputs.image_tag }}
           load: true
 
       # Display the locally built image for verification.
       - name: Verify backend container image
-        run: docker images cwvj-mega-backend
+        run: docker images mega-backend
 
       # Scan the container image for HIGH and CRITICAL vulnerabilities.
       - name: Scan backend container image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
-          image-ref: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+          image-ref: mega-backend:${{ steps.image-tag.outputs.image_tag }}
           severity: HIGH,CRITICAL
           exit-code: '1'
 
@@ -171,15 +171,15 @@ jobs:
           IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
         run: |
           docker save \
-            -o cwvj-mega-backend.tar \
-            "cwvj-mega-backend:${IMAGE_TAG}"
+            -o mega-backend.tar \
+            "mega-backend:${IMAGE_TAG}"
 
       # Upload the exact scanned image so a later job can use the same image.
       - name: Upload backend container image
         uses: actions/upload-artifact@v7
         with:
           name: backend-container-image
-          path: cwvj-mega-backend.tar
+          path: mega-backend.tar
           if-no-files-found: error
 
   backend-ecr-push-job:
@@ -200,13 +200,13 @@ jobs:
 
       # Load the exact Docker image produced and scanned by the previous job.
       - name: Load backend container image
-        run: docker load -i cwvj-mega-backend.tar
+        run: docker load -i mega-backend.tar
 
       # Verify that the expected image and tag are available.
       - name: Verify backend container image
         env:
           IMAGE_TAG: ${{ needs.backend-image-build-scan-job.outputs.image-tag }}
-        run: docker image inspect "cwvj-mega-backend:${IMAGE_TAG}"
+        run: docker image inspect "mega-backend:${IMAGE_TAG}"
 
       # Authenticate to AWS using GitHub OIDC and the IAM role created earlier.
       - name: Configure AWS credentials
@@ -233,8 +233,8 @@ jobs:
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker tag \
-            "cwvj-mega-backend:${IMAGE_TAG}" \
-            "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+            "mega-backend:${IMAGE_TAG}" \
+            "${ECR_REGISTRY}/mega-backend:${IMAGE_TAG}"
 
       # Push the exact image that was built and scanned earlier.
       - name: Push backend image to Amazon ECR
@@ -244,7 +244,7 @@ jobs:
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker push \
-            "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+            "${ECR_REGISTRY}/mega-backend:${IMAGE_TAG}"
 
   frontend-job:
     name: Frontend Build and Test
@@ -297,7 +297,7 @@ jobs:
         with:
           projectBaseDir: 3tier-mega-project/frontend
           args: >
-            -Dsonar.projectKey=cwvj-mega-frontend
+            -Dsonar.projectKey=mega-frontend
             -Dsonar.sources=src
             -Dsonar.tests=src
             -Dsonar.test.inclusions=**/*.test.jsx
@@ -360,19 +360,19 @@ jobs:
         with:
           context: 3tier-mega-project/frontend
           file: 3tier-mega-project/frontend/Dockerfile
-          tags: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+          tags: mega-frontend:${{ steps.image-tag.outputs.image_tag }}
           load: true
 
       # Display the locally built container image for verification.
       - name: Verify frontend container image
-        run: docker images cwvj-mega-frontend
+        run: docker images mega-frontend
 
       # Scan the container image for HIGH and CRITICAL vulnerabilities.
       - name: Scan frontend container image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
-          image-ref: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+          image-ref: mega-frontend:${{ steps.image-tag.outputs.image_tag }}
           severity: HIGH,CRITICAL
           exit-code: '1'
 
@@ -382,15 +382,15 @@ jobs:
           IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
         run: |
           docker save \
-            -o cwvj-mega-frontend.tar \
-            "cwvj-mega-frontend:${IMAGE_TAG}"
+            -o mega-frontend.tar \
+            "mega-frontend:${IMAGE_TAG}"
 
       # Upload the exact scanned image so a later job can use the same image.
       - name: Upload frontend container image
         uses: actions/upload-artifact@v7
         with:
           name: frontend-container-image
-          path: cwvj-mega-frontend.tar
+          path: mega-frontend.tar
           if-no-files-found: error
 
   frontend-ecr-push-job:
@@ -411,11 +411,11 @@ jobs:
 
       # Load the exact Docker image produced and scanned by the previous job.
       - name: Load frontend container image
-        run: docker load -i cwvj-mega-frontend.tar
+        run: docker load -i mega-frontend.tar
 
       # Verify that the expected image and tag are available.
       - name: Verify frontend container image
-        run: docker images cwvj-mega-frontend
+        run: docker images mega-frontend
 
       # Authenticate to AWS using GitHub OIDC and the IAM role created earlier.
       - name: Configure AWS credentials
@@ -442,8 +442,8 @@ jobs:
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker tag \
-            "cwvj-mega-frontend:${IMAGE_TAG}" \
-            "${ECR_REGISTRY}/cwvj-mega-frontend:${IMAGE_TAG}"
+            "mega-frontend:${IMAGE_TAG}" \
+            "${ECR_REGISTRY}/mega-frontend:${IMAGE_TAG}"
 
       # Push the exact image that was built and scanned earlier.
       - name: Push frontend image to Amazon ECR
@@ -453,4 +453,4 @@ jobs:
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker push \
-            "${ECR_REGISTRY}/cwvj-mega-frontend:${IMAGE_TAG}"
+            "${ECR_REGISTRY}/mega-frontend:${IMAGE_TAG}"

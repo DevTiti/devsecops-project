@@ -2,7 +2,7 @@
 FROM eclipse-temurin:21-jre-noble
 
 # Add metadata to identify and describe the container image.
-LABEL org.opencontainers.image.title="CWVJ User Management API" \
+LABEL org.opencontainers.image.title="User Management API" \
       org.opencontainers.image.description="Spring Boot backend for the Cloud With VarJosh GitHub Actions Mega Project" \
       org.opencontainers.image.vendor="Cloud With VarJosh"
 
