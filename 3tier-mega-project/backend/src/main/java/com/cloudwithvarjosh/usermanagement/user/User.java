@@ -1,4 +1,4 @@
-package com.cloudwithvarjosh.usermanagement.user;
+package com.cloudwithtiti.usermanagement.user;
 
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;

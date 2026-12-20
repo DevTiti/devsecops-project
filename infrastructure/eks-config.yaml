@@ -6,7 +6,7 @@ metadata:
   region: eu-central-1
   version: "1.36"
   tags:
-    owner: cloudwithvarjosh
+    owner: petrit
     project: mega-demo
     purpose: github-actions-mega-project
     managed-by: eksctl

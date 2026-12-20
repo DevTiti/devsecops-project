@@ -1,4 +1,4 @@
-package com.cloudwithvarjosh.usermanagement.user;
+package com.cloudwithtiti.usermanagement.user;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
